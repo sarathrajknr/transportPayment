@@ -139,6 +139,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     name: 'Transport Payment',
                     description: 'Fee Payment',
                     order_id: data.order_id,
+                    // Add these options to ensure UPI is available
+                    prefill: {
+                        name: '{{ $selectedStudent->name ?? "Student" }}',
+                        email: '{{ $selectedStudent->email ?? "" }}',
+                        contact: '{{ $selectedStudent->phone ?? "" }}'
+                    },
+    
                     handler: function (response) {
                         // Send payment success to backend
                         fetch(`{{ route('admin.razorpay.payment.success') }}`, {
